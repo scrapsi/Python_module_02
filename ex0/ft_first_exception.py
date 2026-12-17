@@ -1,22 +1,23 @@
-def input_temperature(temp_str) -> int:
-    i = 0
-    sign = 1
-    result = 0
-    
-    if (temp_str[i] == "-" or temp_str[i] == "+"):
-        if(temp_str[i] == "-"):
-            sign = -sign
-        i = i + 1
-    while(i < len(temp_str) and temp_str[i] >= "0" and temp_str[i] <= "9"):
-        result = result * 10 + int(temp_str[i])
-        i = i + 1
-    return(result * sign)
+def input_temperature(temp_str: str) -> int:
+    return int(temp_str)
 
-if __name__ == "__main__":
+
+def ft_first_exception(temp_str: str) -> None:
     print("=== Garden Temperature ===")
     print()
-    temperature = input_temperature("-25")
+    temperature = input_temperature(temp_str)
     print(f"Input data is '{temperature}'")
     print(f"Temperature is now {temperature}°C")
-    print(f"Input data is 'abc'")
     print()
+    print("Input data is 'abc'")
+    try:
+        temperature = input_temperature("abc")
+        print(f"Temperature is now {temperature}°C")
+    except ValueError as e:
+        print(f"Caught input_temperature error: {e}")
+    print()
+    print("All tests completed - program didn't crash!")
+
+
+if __name__ == "__main__":
+    ft_first_exception("-25")
